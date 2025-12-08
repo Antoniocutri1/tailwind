@@ -16,6 +16,12 @@ export default function Navbar() {
                 <li className="nav_item">
                     <Link to="/form" className="nav_link">Form</Link>
                 </li>
+                <li className="nav_item">
+                    <Link to="/login" className="nav_link">Login</Link>
+                </li>
+                <li className="nav_item">
+                    <Link to="/register" className="nav_link">Registrati</Link>
+                </li>
             </ul>
         </div>
     )
