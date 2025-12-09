@@ -1,7 +1,7 @@
 import Items from "./Items"
 export default function List({children}) {
     return(
-        <ul>
+        <ul className="space-y-3">
             {children}
         </ul>
     )
