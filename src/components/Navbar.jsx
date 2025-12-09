@@ -1,13 +1,15 @@
 import { useContext } from "react";
 import { Link } from "react-router";
 import { UserContext } from "../context/UserContext";
+import useScroll from "../hooks/useScroll";
 
 export default function Navbar() {
 
     const {user, logout} = useContext(UserContext);
+    const [scrolled, scrollY] = useScroll()
 
     return (
-        <div className="navBar">
+        <div ref={scrolled} className={`sticky-top ${scrollY > 0 ? 'blue-navBar' : 'navBar'}`}>
             <ul className="nav_list">
                 <li className="nav_item">
                     <Link to="/" className="nav_link">Homepage</Link>

@@ -1,16 +1,20 @@
+import { useState } from "react";
 import List from "../components/List";
-import { useLoaderData } from "react-router";
-
+import useFetch from "../hooks/useFetch";
 
 export default function LoadingData() {
 
-    const posts = useLoaderData()
+    const [url, setUrl] = useState()
+    const datas = useFetch(url, url)
 
     return(
         <>
+            <button className="btn btn-success my-3 me-2 " onClick={()=>setUrl('https://jsonplaceholder.typicode.com/posts')}>Post</button>
+            <button className="btn btn-warning my-3 ms-2" onClick={()=>setUrl('https://jsonplaceholder.typicode.com/users')}>User</button>
+
             <ul>
-                {posts.map((post)=>{
-                    return <List.Items key={post.id} name={post.title} id={post.id}></List.Items>
+                {datas && datas.map((data)=>{
+                    return <List.Items key={data.id} name={data.title || data.name} id={data.id}></List.Items>
                 })}
             </ul>
         </>

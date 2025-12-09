@@ -27,6 +27,12 @@ body{
   color: white;
 }
 
+.blue-navBar{
+  height: 100px;
+  width: 100%;
+  background-color: darkblue;
+}
+
 .nav_list{
   margin: 0;
   height: 100%;
