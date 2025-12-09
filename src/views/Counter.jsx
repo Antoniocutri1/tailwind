@@ -22,12 +22,12 @@ export default function Counter(){
             <div className="flex gap-4">
                 <button
                     type="button"
-                    className="flex items-center justify-center px-6 py-2 rounded-xl bg-green-500 text-white text-xl font-bold shadow hover:bg-green-600 transition"
+                    className="flex items-center justify-center px-6 py-2 rounded-xl  shadow btn btn-outline btn-success"
                     onClick={increment}>+ </button>
 
                 <button
                     type="button"
-                    className=" flex items-center justify-center px-6 py-2 rounded-xl bg-red-500 text-white text-xl font-bold shadow hover:bg-red-600 transition"
+                    className=" flex items-center justify-center px-6 py-2 rounded-xl shadow btn btn-outline btn-error"
                     onClick={decrement}> - </button>
             </div>
         </div>

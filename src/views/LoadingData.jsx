@@ -11,11 +11,11 @@ export default function LoadingData() {
     <>
         <div className="flex gap-4 my-4 align-center justify-center">
             <button
-                className="px-4 py-2 rounded-lg bg-green-600 text-white font-semibold hover:bg-green-700 transition"
+                className="px-4 py-2 rounded-lg shadow btn btn-accent"
                 onClick={() => setUrl("https://jsonplaceholder.typicode.com/posts")}> Post </button>
 
             <button
-                className="px-4 py-2 rounded-lg bg-yellow-500 text-white font-semibold hover:bg-yellow-600 transition"
+                className="px-4 py-2 rounded-lg shadow btn btn-warning"
                 onClick={() => setUrl("https://jsonplaceholder.typicode.com/users")}> User </button>
         </div>
 

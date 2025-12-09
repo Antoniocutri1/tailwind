@@ -9,44 +9,49 @@ export default function Navbar() {
     const [scrolled, scrollY] = useScroll()
 
     return (
-        <div ref={scrolled} className={`sticky-top ${scrollY > 0 ? 'blue-navBar' : 'navBar'}`}>
-            <ul className="nav_list">
-                <li className="nav_item">
-                    <Link to="/" className="nav_link">Homepage</Link>
-                </li>
-                {user && (
-                    <li className="nav_item">
-                        <Link to="/posts" className="nav_link">Post</Link>
+        <div ref={scrolled} className={`${scrollY > 0 ? 'blue-navBar' : 'my-navBar'} sticky top-0 navbar bg-base-100 shadow-sm `}>
+            <div className="navbar-center hidden lg:flex flex-1 justify-center">
+                <ul className="menu menu-horizontal gap-4">
+
+                    <li>
+                        <Link to="/" className="text-white font-semibold hover:text-red-400 transition" >Homepage</Link>
                     </li>
-                )}
-                <li className="nav_item">
-                    <Link to="/counter" className="nav_link">Contatore</Link>
-                </li>
-                <li className="nav_item">
-                    <Link to="/form" className="nav_link">Form</Link>
-                </li>
-                <li className="nav_item">
-                    <Link to="/login" className="nav_link">Login</Link>
-                </li>
-                {(!user && (
-                    <li className="nav_item">
-                        <Link to="/register" className="nav_link">Registrati</Link>
+
+                    {user && (
+                        <li >
+                            <Link to="/posts" className="text-white font-semibold hover:text-red-400 transition">Post</Link>
+                        </li>
+                    )}
+
+                    <li>
+                        <Link to="/counter" className="text-white font-semibold hover:text-red-400 transition">Contatore</Link>
                     </li>
-                )) || (
-                    <>
-                        <li className="nav_item">
-                            <p className="nav_link">{user.name}</p>
+
+                    <li>
+                        <Link to="/form" className="text-white font-semibold hover:text-red-400 transition">Form</Link>
+                    </li>
+
+                    <li>
+                        <Link to="/login" className="text-white font-semibold hover:text-red-400 transition">Login</Link>
+                    </li>
+
+                    {(!user && (
+                        <li >
+                            <Link to="/register" className="text-white font-semibold hover:text-red-400 transition">Registrati</Link>
                         </li>
+                    )) || (
+                        <>
+                            <li>
+                                <p >{user.name}</p>
+                            </li>
 
-                        <li className="nav_item">
-                            <button className="btn btn-danger" onClick={logout}>Logout</button>
-                        </li>
-
-                    </>
-
-                )}
-                
-            </ul>
+                            <li>
+                                <button className="btn btn-error" onClick={logout}>Logout</button>
+                            </li>
+                        </>
+                    )}
+                </ul>
+            </div>
         </div>
     )
 }
